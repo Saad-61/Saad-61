@@ -8,6 +8,10 @@ on:
     - cron: "17 2 * * *"
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
@@ -16,9 +20,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
       - name: Read contribution calendar
         env:
           GH_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
@@ -26,7 +27,7 @@ jobs:
         run: |
           gh api graphql -f login="$LOGIN" -f query='query($login:String!) { user(login:$login) { contributionsCollection { contributionCalendar { weeks { contributionDays { contributionCount contributionLevel date } } } } } }' > contributions.json
       - name: Render animation
-        run: python .github/kirby/generate_kirby.py --input contributions.json --output dist/contribution-kirby.svg
+        run: python3 .github/kirby/generate_kirby.py --input contributions.json --output dist/contribution-kirby.svg
       - name: Publish animation
         uses: peaceiris/actions-gh-pages@v4
         with:
