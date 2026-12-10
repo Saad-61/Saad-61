@@ -67,3 +67,5 @@ Software Engineer specializing in **Full-Stack Development** and **AI/ML Solutio
     <img src="https://img.shields.io/badge/Email-saadasif78656%40gmail.com-D14836?style=flat-square&logo=gmail&logoColor=white" />
   </a>
 </p>
+
+<!-- Paired with @noxsaad -->
